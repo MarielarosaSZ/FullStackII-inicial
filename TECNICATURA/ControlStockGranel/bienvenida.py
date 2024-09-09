@@ -1,32 +1,36 @@
 #Bienvenida Usuario
-#Importar módulos ValidarUsuario, ValidarContraseña y Registrar
-import ingreso.py
 
+#from ingreso 
+import ingreso
+#from Funcion_registrar_usuario 
+import registrar_usuario
 
-print("TE DOY LA BIENVENIDA A NUESTRO SISTEMA")
+def bienvenida():
+    salir=False
 
+    print("TE DOY LA BIENVENIDA A NUESTRO SISTEMA")
 
-salir=False
+    while  salir==False:
+       print("MENU")
+       print("1- INGRESO DE USUARIO")
+       print("2- REGISTRAR USUARIO")
+       print("3- SALIR")
 
-while  salir==False:
-    print("MENU")
-    print("1- INGRESO DE USUARIO")
-    print("2- REGISTRAR USUARIO")
-    print("3- SALIR")
+       opcion=input("Ingrese una opción: ")
 
-    opcion=input("Ingrese una opción")
-
-    if opcion == "1":
+       if opcion == "1":
         ingreso()
-    elif opcion== "2":
-        print("registrar()")
-    elif opcion== "3":
+       elif opcion== "2":
+        registrar_usuario()
+       elif opcion== "3":
         
-        print("saliendo")
-        salir=True
-    else:
-        print("Opción incorrecta, vuelve a intentar")
+            print("SALIENDO")
+            salir=True
+       else:
+            print("Opción incorrecta, vuelve a intentar")
 
+if __name__ == '__main__':
+    bienvenida()
 
 
 

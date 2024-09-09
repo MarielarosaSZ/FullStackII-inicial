@@ -19,8 +19,7 @@ dos números decimales.
 ii. se deberán hacer los controles (manejo de errores y
 aserciones) que se consideren necesarios y hagan robusto a la
 aplicación
-""" #para no repetir codigo ver de poner una funcion operaciones  
-    #
+""" 
 def control_numeros(numero1,numero2):
     assert isinstance(numero1, (int, float)), "El primer argumento debe ser un número"
     assert isinstance(numero2, (int, float)), "El segundo argumento debe ser un número"
@@ -55,6 +54,18 @@ def dividir(numero1,numero2):
     except Exception as error:
         print(f"Error al dividir los números: {error}")
         return None
+
+def suma_numeros(*numeros):
+    try:
+        assert all(isinstance(numero, (int, float)) for numero in numeros),\
+       "Todos los argumentos deben ser números enteros o flotantes"
+        
+        resultado = sum(numeros)
+        return resultado
+    except Exception as error:
+        print(f"Error al calcular la suma de n numeros: {error}")
+        return None
+    
 def promedio(*numeros):
     try: 
         assert all(isinstance(numero, float) for numero in numeros),"Todos los argumentos deben ser números flotantes"
@@ -65,13 +76,15 @@ def promedio(*numeros):
         print(f"Error al calcular el promedio: {error}")
         return None
  #prueba si funciona
-
-"""if __name__ == "__main__":
+"""
+if __name__ == "__main__":
     
     print("Suma:", sumar(3.50, 2.73))
     print("Resta:", restar(3.55, 2.78))
     print("División:", dividir(3.52, 2.74))
     print("Multiplicación:", multiplicar(3.53, 2.79))
-    print("Promedio de n números:", promedio(9.50, 8.25, 3.80))"""
+    print("Promedio de n números:", promedio(9.50, 8.25, 3.80))
+    print("suma de n números:", suma_numeros(9.00, 8.00, 3.80))"""
+
 
     

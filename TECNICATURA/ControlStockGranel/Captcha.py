@@ -1,12 +1,15 @@
 #Captcha
 import random
 
-from aritmetica import sumar, restar, multiplicar, dividir, promedio
+from aritmetica import sumar, restar, multiplicar, dividir, promedio, suma_numeros
 
 def generate_captcha():
     numero1 = round(random.uniform(1, 10),2)
     numero2 = round(random.uniform(1, 10),2)
-    operacion = random.choice(["+", "-","*" , "/", "prom"]) #elige una operacion de la lista al azar
+    numero3 = round(random.uniform(0,10),2)
+    numero4= round(random.uniform(0,10),2)
+    numeros=(numero1,numero2,numero3,numero4)
+    operacion = random.choice(["+", "-","*" , "/", "prom", "sum"]) #elige una operacion de la lista al azar
 
     print(f"Por favor realiza esta operacion para comprobar que sos humano: {numero1} {operacion} {numero2}")   
     if operacion == "+":
@@ -16,14 +19,17 @@ def generate_captcha():
     elif operacion == "*":
         resultado = multiplicar(numero1, numero2)
     elif operacion == "prom":
-        resultado = promedio(numero1, numero2)
+        resultado = promedio(numero1,numero2)
+    elif operacion == "/":
+        resultado = dividir(numero1, numero2)
+    
     else:
         resultado = dividir(numero1, numero2)
 
     captcha_text = f"{numero1} {operacion} {numero2}"
-    
-        
+            
     return captcha_text, resultado
+
 if __name__ == "__main__":
     
     captcha, resultado = generate_captcha()
