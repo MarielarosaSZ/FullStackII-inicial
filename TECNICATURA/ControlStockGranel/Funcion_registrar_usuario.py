@@ -64,7 +64,7 @@ def registrar_usuario():
     print("Usuario registrado con éxito.")
 
 
-registrar_usuario()
+#registrar_usuario()
 
 
 print("Usuarios registrados:")

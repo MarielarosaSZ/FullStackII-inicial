@@ -34,5 +34,5 @@ def ingreso():
     else:
         print('Usuario no reconocido.')
 
-if __name__ == '__main__':
-    ingreso()
+#if __name__ == '__main__':
+   # ingreso()

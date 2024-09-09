@@ -1,11 +1,9 @@
 #Bienvenida Usuario
 
-#from ingreso 
-import ingreso
-#from Funcion_registrar_usuario 
-import registrar_usuario
+
 
 def bienvenida():
+   
     salir=False
 
     print("TE DOY LA BIENVENIDA A NUESTRO SISTEMA")
@@ -18,6 +16,9 @@ def bienvenida():
 
        opcion=input("Ingrese una opción: ")
 
+       from ingreso import ingreso
+       from Funcion_registrar_usuario import registrar_usuario
+       
        if opcion == "1":
         ingreso()
        elif opcion== "2":
